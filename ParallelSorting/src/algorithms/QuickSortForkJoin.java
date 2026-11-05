@@ -3,14 +3,16 @@ package algorithms;
 import java.util.concurrent.RecursiveTask;
 
 public class QuickSortForkJoin extends RecursiveTask<int[]> {
-    private int[] arr;
-    private int low;
-    private int high;
+    private final int[] arr;
+    private final int low;
+    private final int high;
+    private final int cutoff;
 
-    public QuickSortForkJoin(int[] arr, int low, int high){
+    public QuickSortForkJoin(int[] arr, int low, int high, int cutoff){
         this.arr = arr;
         this.low = low;
         this.high = high;
+        this.cutoff = cutoff;
     }
 
     @Override
@@ -19,13 +21,21 @@ public class QuickSortForkJoin extends RecursiveTask<int[]> {
             return arr;
         }
 
+        // Atingiu a granularidade -> passa a sequencial
+        if(high - low + 1 <= cutoff){
+            QuickSortSequential.quickSort(arr, low, high);
+            return arr;
+        }
+
         int q = partition(arr, low, high);
 
-        QuickSortForkJoin leftTask = new QuickSortForkJoin(arr, low, q - 1);
-        QuickSortForkJoin rightTask = new QuickSortForkJoin(arr, q + 1, high);
+        QuickSortForkJoin leftTask = new QuickSortForkJoin(arr, low, q - 1, cutoff);
+        QuickSortForkJoin rightTask = new QuickSortForkJoin(arr, q + 1, high, cutoff);
+
         leftTask.fork();
         rightTask.compute();
         leftTask.join();
+
         return arr;
     }
 
