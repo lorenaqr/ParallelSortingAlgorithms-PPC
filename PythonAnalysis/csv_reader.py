@@ -1,12 +1,13 @@
-import os
-import glob
 import pandas as pd
+from pathlib import Path
 
-path = 'ParallelSorting'
-extension = 'csv'
-os.chdir(path)
-results = glob.glob('*.{}'.format(extension))
-print(results)
+def csv_reader():
+    csv_folder = Path(__file__).parent.parent / 'ParallelSorting'
+    csv_files = list(csv_folder.glob("*.csv"))
 
-result_data = pd.read_csv(results[0])
-print(result_data)
+    if not csv_files:
+        raise FileNotFoundError("No CSV files bound in ParallelSorting")
+    
+    result_data = pd.read_csv(csv_files[0])
+    print(result_data)
+    return result_data
