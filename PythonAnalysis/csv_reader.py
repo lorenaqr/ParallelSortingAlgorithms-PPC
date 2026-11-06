@@ -2,7 +2,7 @@ import os
 import glob
 import pandas as pd
 
-path = '/Users/lorenaquintana/Desktop/PPC/ParallelSortingAlgorithms-PPC-main/ParallelSorting'
+path = 'ParallelSorting'
 extension = 'csv'
 os.chdir(path)
 results = glob.glob('*.{}'.format(extension))
