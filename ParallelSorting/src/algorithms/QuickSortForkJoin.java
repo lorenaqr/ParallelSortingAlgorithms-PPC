@@ -27,9 +27,10 @@ public class QuickSortForkJoin extends RecursiveTask<int[]> {
             return arr;
         }
 
-        int q = partition(arr, low, high);
+        // Partição de Hoare: as metades são [low..q] e [q+1..high]
+        int q = QuickSortSequential.partition(arr, low, high);
 
-        QuickSortForkJoin leftTask = new QuickSortForkJoin(arr, low, q - 1, cutoff);
+        QuickSortForkJoin leftTask = new QuickSortForkJoin(arr, low, q, cutoff);
         QuickSortForkJoin rightTask = new QuickSortForkJoin(arr, q + 1, high, cutoff);
 
         leftTask.fork();
@@ -38,27 +39,4 @@ public class QuickSortForkJoin extends RecursiveTask<int[]> {
 
         return arr;
     }
-
-    private static int partition(int[] arr, int low, int high){
-        int pivot = arr[high];
-        int i = low - 1;
-
-        for(int j = low; j <= high - 1; j++){
-            if(arr[j] <= pivot){
-                i = i + 1;
-                swap(arr, i, j);
-            }
-        }
-
-        swap(arr, i + 1, high);
-        return i + 1;
-    }
-
-    private static void swap(int[] arr, int i, int j){
-        int temp = arr[i];
-        arr[i] = arr[j];
-        arr[j] = temp;
-    }
-
-
 }

@@ -1,54 +1,47 @@
 package algorithms;
 
 public class MergeSortSequential {
-    static void merge(int[] arr, int l, int m, int r){
-        int n1 = m - l + 1;
-        int n2 = r - m;
+    static void merge(int[] array, int left, int middle, int right){
+        int n1 = middle - left + 1;
+        int n2 = right - middle;
 
-        int[] L = new int[n1];
-        int[] R = new int[n2];
+        int[] Left = new int[n1];
+        int[] Right = new int[n2];
 
         for(int i = 0; i < n1; i++){
-            L[i] = arr[l + i];
+            Left[i] = array[left + i];
         }
-        for(int j = 0; j < n1; j++){
-            R[j] = arr[m + 1 + j];
+        for(int j = 0; j < n2; j++){
+            Right[j] = array[middle + 1 + j];
         }
 
         int i = 0, j = 0;
+        int k = left;
 
-        int k = l;
         while(i < n1 && j < n2){
-            if(L[i] <= R[j]){
-                arr[k] = L[i];
-                i++;
+            if(Left[i] <= Right[j]){
+                array[k++] = Left[i++];
             } else{
-                arr[k] = R[j];
-                j++;
+                array[k++] = Right[j++];
             }
-            k++;
         }
 
         while(i < n1){
-            arr[k] = L[i];
-            i++;
-            k++;
+            array[k++] = Left[i++];
         }
 
         while(j < n2){
-            arr[k] = R[j];
-            j++;
-            k++;
+            array[k++] = Right[j++];
         }
     }
 
-    public static void mergeSort(int arr[], int l, int r){
-        if(l < r){
-            int m = l + (r - l) / 2;
-            mergeSort(arr, l, m);
-            mergeSort(arr, m +1, r);
+    public static void mergeSort(int[] array, int left, int right){
+        if(left < right){
+            int middle = left + (right - left) / 2;
+            mergeSort(array, left, middle);
+            mergeSort(array, middle +1, right);
 
-            merge(arr, l, m, r);
+            merge(array, left, middle, right);
         }
     }
 }

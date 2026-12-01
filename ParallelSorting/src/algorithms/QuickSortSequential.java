@@ -2,19 +2,27 @@ package algorithms;
 
 public class QuickSortSequential {
     static int partition(int[] arr, int low, int high){
-        int pivot = arr[high];
+        int mid = low + ((high - low) >>> 1);
+
+        // Ordena arr[low], arr[mid], arr[high] -> o pivot (arr[mid]) é a mediana
+        if(arr[mid] < arr[low])  swap(arr, mid, low);
+        if(arr[high] < arr[low]) swap(arr, high, low);
+        if(arr[high] < arr[mid]) swap(arr, high, mid);
+
+        int pivot = arr[mid];
 
         int i = low - 1;
+        int j = high + 1;
 
-        for(int j = low; j <= high - 1; j++){
-            if(arr[j] < pivot){
-                i++;
-                swap(arr, i, j);
+        while(true){
+            do { i++; } while(arr[i] < pivot);
+            do { j--; } while(arr[j] > pivot);
+
+            if(i >= j){
+                return j;
             }
+            swap(arr, i, j);
         }
-
-        swap(arr, i + 1, high);
-        return i + 1;
     }
 
     static void swap(int[] arr, int i, int j){
@@ -24,11 +32,18 @@ public class QuickSortSequential {
     }
 
     public static void quickSort(int[] arr, int low, int high){
-        if(low < high){
-            int pi = partition(arr, low, high);
+        // Recursão só no lado MENOR e ciclo no lado maior:
+        // garante profundidade de stack O(log n), mesmo em casos maus.
+        while(low < high){
+            int p = partition(arr, low, high);
 
-            quickSort(arr, low, pi - 1);
-            quickSort(arr, pi + 1, high);
+            if(p - low < high - p){
+                quickSort(arr, low, p);
+                low = p + 1;
+            } else {
+                quickSort(arr, p + 1, high);
+                high = p;
+            }
         }
     }
 }
