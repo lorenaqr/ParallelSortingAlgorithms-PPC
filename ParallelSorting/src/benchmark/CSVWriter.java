@@ -7,9 +7,7 @@ import java.io.IOException;
 
 public class CSVWriter implements AutoCloseable {
     private static final String HEADER =
-            "algorithm,version,data_type,array_size," +
-                    "input_pattern,granularity,threads," +
-                    "execution_time_ns,seed";
+            "algorithm,version,data_type,array_size,input_pattern,granularity,threads,execution_time_ns,seed";
 
     private final BufferedWriter writer;
 
