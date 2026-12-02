@@ -22,3 +22,9 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+__pycache__/
+.idea/
+.DS_Store
+Entrega2_PPC_60859.pdf
+*.csv
