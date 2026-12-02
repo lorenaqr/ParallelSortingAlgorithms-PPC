@@ -11,10 +11,11 @@ import java.util.concurrent.ForkJoinPool;
 
 
 void main() {
-    // Execute if it's the 1st time
-//    warmUp();
+    // Always warm up before measuring: otherwise the JIT spends the first
+    // repetitions compiling the sort methods and the results are biased.
+    warmUp();
 
-    try (CSVWriter csv = new CSVWriter("resultados.csv")) {
+    try (CSVWriter csv = new CSVWriter(BenchmarkConfig.CSV_FILE_NAME)) {
         // Repeats 30times
         for(int i = 0; i < BenchmarkConfig.NUM_REPETITIONS; i++){
             for(int size: BenchmarkConfig.ARRAY_SIZES) {
@@ -30,6 +31,7 @@ void main() {
                     long mergeSequentialTime = System.nanoTime() - startMergeSequential;
 
                     csv.writeResult(
+                            i+1,
                             BenchmarkConfig.MERGESORT,
                             BenchmarkConfig.SEQUENTIAL,
                             BenchmarkConfig.DATA_TYPE_INT,
@@ -49,6 +51,7 @@ void main() {
                     long quickSequentialTime = System.nanoTime() - startQuickSequential;
 
                     csv.writeResult(
+                            i+1,
                             BenchmarkConfig.QUICKSORT,
                             BenchmarkConfig.SEQUENTIAL,
                             BenchmarkConfig.DATA_TYPE_INT,
@@ -73,6 +76,7 @@ void main() {
                                 long mergeForkJoinTime = System.nanoTime() - startMergeForkJoin;
 
                                 csv.writeResult(
+                                        i+1,
                                         BenchmarkConfig.MERGESORT,
                                         BenchmarkConfig.FORK_JOIN,
                                         BenchmarkConfig.DATA_TYPE_INT,
@@ -92,6 +96,7 @@ void main() {
                                 long quickForkJoinTime = System.nanoTime() - startQuickForkJoin;
 
                                 csv.writeResult(
+                                        i+1,
                                         BenchmarkConfig.QUICKSORT,
                                         BenchmarkConfig.FORK_JOIN,
                                         BenchmarkConfig.DATA_TYPE_INT,
@@ -117,6 +122,7 @@ void main() {
                                 long mergeMWTime = System.nanoTime() - startMergeMW;
 
                                 csv.writeResult(
+                                        i+1,
                                         BenchmarkConfig.MERGESORT,
                                         BenchmarkConfig.MASTER_WORKER,
                                         BenchmarkConfig.DATA_TYPE_INT,
@@ -136,6 +142,7 @@ void main() {
                                 long quickMWTime = System.nanoTime() - startQuickMW;
 
                                 csv.writeResult(
+                                        i+1,
                                         BenchmarkConfig.QUICKSORT,
                                         BenchmarkConfig.MASTER_WORKER,
                                         BenchmarkConfig.DATA_TYPE_INT,
@@ -198,13 +205,15 @@ private static void warmUp(){
 
             try(MasterWorkerPool mwPool = new MasterWorkerPool(threads)) {
                 for (int cutoff : BenchmarkConfig.CUTOFFS) {
-                    // ------------ MergeSort -------------------
-                    int[] mergeArray3 = originalArray.clone();
-                    MergeSortMasterWorker.sort(mergeArray3, cutoff, mwPool);
+                    for (int i = 0; i < BenchmarkConfig.WARM_UP_RUNS; i++) {
+                        // ------------ MergeSort -------------------
+                        int[] mergeArray3 = originalArray.clone();
+                        MergeSortMasterWorker.sort(mergeArray3, cutoff, mwPool);
 
-                    // ------------ QuickSort -------------------
-                    int[] quickArray3 = originalArray.clone();
-                    QuickSortMasterWorker.sort(quickArray3, cutoff, mwPool);
+                        // ------------ QuickSort -------------------
+                        int[] quickArray3 = originalArray.clone();
+                        QuickSortMasterWorker.sort(quickArray3, cutoff, mwPool);
+                    }
                 }
                 System.out.println("Passei os testes paralelos com Master/Worker... " + size);
             } catch (InterruptedException e) {

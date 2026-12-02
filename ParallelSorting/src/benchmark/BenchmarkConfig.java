@@ -13,15 +13,15 @@ public class BenchmarkConfig {
     // Real Tests
     public static final int[] ARRAY_SIZES = {
             32768,       // 2^15
-            65536,       // 2^16
-            131072,      // 2^17
-            262144,      // 2^18
-            524288,      // 2^19
+//            65536,       // 2^16
+//            131072,      // 2^17
+//            262144,      // 2^18
+//            524288,      // 2^19
             1048576,     // 2^20
-            2097152,     // 2^21
-            4194304,     // 2^22
-            8388608,     // 2^23
-            16777216,    // 2^24
+//            2097152,     // 2^21
+//            4194304,     // 2^22
+//            8388608,     // 2^23
+//            16777216,    // 2^24
             33554432     // 2^25
     };
     public static final int NUM_REPETITIONS = 30;
@@ -33,7 +33,6 @@ public class BenchmarkConfig {
     public static final String MASTER_WORKER = "Master/Worker";
 
     public static final String DATA_TYPE_INT = "int";
-    public static final String DATA_TYPE_DOUBLE = "double";
 
     // Global
     public static final int[] NUMBER_OF_THREADS = {1, 2, 4, 8};
@@ -47,5 +46,5 @@ public class BenchmarkConfig {
             16384
     };
     public static final long SEED = 12345L;
-
+    public static final String CSV_FILE_NAME = "resultados3.csv";
 }

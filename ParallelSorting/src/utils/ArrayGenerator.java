@@ -25,8 +25,6 @@ public class ArrayGenerator {
 
     private static final int INT_MIN = -1_000_000;
     private static final int INT_MAX = 1_000_000;
-    private static final double DOUBLE_MIN = 1.0;
-    private static final double DOUBLE_MAX = 2.0;
 
     private static final int NUM_BUCKETS = 16;
 
@@ -66,45 +64,6 @@ public class ArrayGenerator {
         return array;
     }
 
-    private static double[] generateDoubleArray(int size, Distribution distribution, long seed){
-        Random random = new Random(seed);
-        double[] array = new double[size];
-
-        switch(distribution){
-            case UNIFORM:
-            case SORTED:
-            case REVERSE_SORTED:
-                for(int i = 0; i < size; i++){
-                    array[i] = random.nextDouble() * DOUBLE_MAX - DOUBLE_MIN;
-                }
-
-                if(distribution != Distribution.UNIFORM){
-                    Arrays.sort(array);
-
-                    if(distribution == Distribution.REVERSE_SORTED){
-                        reverse(array);
-                    }
-                }
-                break;
-
-            case GAUSSIAN:
-                for(int i = 0; i < size; i++){
-                    array[i] = random.nextGaussian();
-                }
-                break;
-
-            case ZERO:
-                break;
-
-            case BUCKET:
-                for(int i = 0; i < size; i++){
-                    array[i] = random.nextDouble(NUM_BUCKETS);
-                }
-                break;
-        }
-        return array;
-    }
-
     // Auxiliary methods -> Reverse sorted
     private static void reverse(int[] array){
         int left = 0;
@@ -112,20 +71,6 @@ public class ArrayGenerator {
 
         while(left < right){
             int temp = array[left];
-            array[left] = array[right];
-            array[right] = temp;
-
-            left++;
-            right--;
-        }
-    }
-
-    private static void reverse(double[] array){
-        int left = 0;
-        int right = array.length - 1;
-
-        while(left < right){
-            double temp = array[left];
             array[left] = array[right];
             array[right] = temp;
 
