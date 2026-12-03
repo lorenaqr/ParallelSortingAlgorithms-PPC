@@ -29,26 +29,32 @@ public class MergeSortForkJoin extends RecursiveTask<int[]> {
 
     @Override
     protected int[] compute() {
+        // se apenas tiver 1 elemento
         if (lo >= hi) {
             return arr;
         }
 
+        // se o tamanho do array for menor/igual que o cutoff --> sequential
         if (hi - lo + 1 <= cutoff) {
             MergeSortSequential.mergeSortShared(arr, lo, hi, aux);
             return arr;
         }
 
+        // encontra o meio
         int mid = lo + (hi - lo) / 2;
 
+        // cria 2 novas tasks
         MergeSortForkJoin left = new MergeSortForkJoin(arr, lo, mid, aux, cutoff);
         MergeSortForkJoin right = new MergeSortForkJoin(arr, mid + 1, hi, aux, cutoff);
 
-        // Fork the left half and process the right half on this thread. Both
-        // halves write to disjoint ranges of the same array and aux buffer.
+        // coloca a left(task) na fila de tarefas do ForkJoinPool, permitindo que seja executada por outro worker
         left.fork();
+        // executa a right(task) diretamente nesta thread(atual, que esta a executar o método compute)
         right.compute();
+        // espera que a left(task) termine
         left.join();
 
+        // as 2 metades que precisam de ser combinadas(ordenadas)
         MergeSortSequential.mergeShared(arr, lo, mid, hi, aux);
         return arr;
     }

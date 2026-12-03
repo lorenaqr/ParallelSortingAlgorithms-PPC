@@ -1,5 +1,8 @@
 package algorithms;
 
+import java.util.ArrayDeque;
+import java.util.Queue;
+
 /**
  * QuickSort paralelo (master/worker).
  *
@@ -20,58 +23,44 @@ package algorithms;
 public class QuickSortMasterWorker {
 
     public static void sort(int[] arr, int cutoff, MasterWorkerPool pool) throws InterruptedException {
-        if (arr.length < 2) return;
-        pool.submit(new QuickSortTask(arr, 0, arr.length - 1, cutoff, pool));
+        if (arr.length < 2) {
+            return;
+        }
+
+        Queue<int[]> partitions = new ArrayDeque<>();
+
+        // partition inicial
+        partitions.add(new int[]{0, arr.length - 1});
+
+        while(!partitions.isEmpty()){
+            int[] current = partitions.poll();
+
+            int low = current[0];
+            int high = current[1];
+            int size = high - low + 1;
+
+            if(size <= cutoff){
+                pool.submit(() -> QuickSortSequential.quickSort(arr, low, high));
+                continue;
+            }
+
+            // Master divide a partition
+            int p = QuickSortSequential.partition(arr, low, high);
+
+            int leftLow = low;
+            int leftHigh = p;
+
+            int rightLow = p + 1;
+            int rightHigh = high;
+
+            if (leftLow < leftHigh) {
+                partitions.add(new int[]{leftLow, leftHigh});
+            }
+
+            if (rightLow < rightHigh) {
+                partitions.add(new int[]{rightLow, rightHigh});
+            }
+        }
         pool.awaitIdle();
-    }
-
-    private static class QuickSortTask implements Runnable {
-        private final int[] arr;
-        private final int low, high, cutoff;
-        private final MasterWorkerPool pool;
-
-        QuickSortTask(int[] arr, int low, int high, int cutoff, MasterWorkerPool pool) {
-            this.arr = arr;
-            this.low = low;
-            this.high = high;
-            this.cutoff = cutoff;
-            this.pool = pool;
-        }
-
-        @Override
-        public void run() {
-            int lo = low, hi = high;
-
-            while (lo < hi) {
-                if (hi - lo + 1 <= cutoff) {
-                    QuickSortSequential.quickSort(arr, lo, hi);
-                    return;
-                }
-
-                int p = QuickSortSequential.partition(arr, lo, hi);
-
-                int leftLo = lo, leftHi = p;
-                int rightLo = p + 1, rightHi = hi;
-                int leftSize = leftHi - leftLo + 1;
-                int rightSize = rightHi - rightLo + 1;
-
-                if (leftSize >= rightSize) {
-                    // Bigger half goes to the queue, keep the smaller one here.
-                    submitOrSort(leftLo, leftHi, leftSize);
-                    lo = rightLo;
-                } else {
-                    submitOrSort(rightLo, rightHi, rightSize);
-                    hi = leftHi;
-                }
-            }
-        }
-
-        private void submitOrSort(int lo, int hi, int size) {
-            if (size <= cutoff) {
-                QuickSortSequential.quickSort(arr, lo, hi);
-            } else {
-                pool.submit(new QuickSortTask(arr, lo, hi, cutoff, pool));
-            }
-        }
     }
 }

@@ -8,9 +8,11 @@ import java.util.concurrent.atomic.AtomicReference;
 public class MasterWorkerPool implements AutoCloseable {
     private static final Runnable POISON_PILL = () -> {};
 
+    // fila de espera --> Runnable é executado com run()
     private final BlockingQueue<Runnable> queue = new LinkedBlockingDeque<>();
     private final Thread[] workers;
 
+    // mutex
     private final Object idleLock = new Object();
     /**
      * Tasks submitted and not finished yet. Using an AtomicInteger means the
@@ -21,6 +23,10 @@ public class MasterWorkerPool implements AutoCloseable {
 
     private final AtomicReference<Throwable> failure = new AtomicReference<>();
 
+    /**
+     * 1st. Cria as threads == workers, essas threads executam
+     * imediatamente o método wokerLoop()
+     */
     public MasterWorkerPool(int numWorkers) {
         workers = new Thread[numWorkers];
         for (int i = 0; i < numWorkers; i++) {
@@ -46,19 +52,26 @@ public class MasterWorkerPool implements AutoCloseable {
         }
     }
 
+    /**
+     * 2nd.
+     */
     private void workerLoop() {
         try {
             while (true) {
+                // retira a task da queue (se não existir, espera)
                 Runnable task = queue.take();
+                // sinal que indica que o worker deve parar
                 if (task == POISON_PILL) {
                     return;
                 }
 
                 try {
+                    // executa a task
                     task.run();
                 } catch (Throwable t) {
                     failure.compareAndSet(null, t);
                 } finally {
+                    // informa que a task terminou
                     taskDone();
                 }
             }
@@ -67,6 +80,9 @@ public class MasterWorkerPool implements AutoCloseable {
         }
     }
 
+    /**
+     * Contador (pending) diminui, faz notifyAll()
+     */
     private void taskDone() {
         if (pending.decrementAndGet() == 0) {
             synchronized (idleLock) {

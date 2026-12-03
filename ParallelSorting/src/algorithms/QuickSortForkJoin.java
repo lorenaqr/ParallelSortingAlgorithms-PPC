@@ -18,6 +18,7 @@ public class QuickSortForkJoin extends RecursiveTask<int[]> {
 
     @Override
     protected int[] compute() {
+        // array de 1 elemento
         if (low >= high) {
             return arr;
         }
@@ -28,18 +29,18 @@ public class QuickSortForkJoin extends RecursiveTask<int[]> {
             return arr;
         }
 
-        // Hoare partition: [low..q] and [q+1..high].
+        // Hoare partition: [low..q] and [q+1..high]. --> escolhe o pivot
         int q = QuickSortSequential.partition(arr, low, high);
 
+        // cria 2 novas tasks
         QuickSortForkJoin left = new QuickSortForkJoin(arr, low, q, cutoff);
         QuickSortForkJoin right = new QuickSortForkJoin(arr, q + 1, high, cutoff);
 
-        // Fork the left half and process the right half on this thread.
-        // (Choosing the larger half dynamically was measured to hurt large
-        // arrays: it creates an unbalanced steal order and a longer critical
-        // path at 2^25.)
+        // coloca a left(task) na fila de tarefas do ForkJoinPool, permitindo que seja executada por outro worker
         left.fork();
+        // executa a right(task) diretamente nesta thread(atual, que esta a executar o método compute)
         right.compute();
+        // espera que a left(task) termine
         left.join();
 
         return arr;
