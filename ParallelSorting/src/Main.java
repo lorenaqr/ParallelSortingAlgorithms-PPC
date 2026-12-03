@@ -17,9 +17,9 @@ void main() {
 
     try (CSVWriter csv = new CSVWriter(BenchmarkConfig.CSV_FILE_NAME)) {
         // Repeats 30times
-        for(int i = 0; i < BenchmarkConfig.NUM_REPETITIONS; i++){
-            for(int size: BenchmarkConfig.ARRAY_SIZES) {
-                for(ArrayGenerator.Distribution d: ArrayGenerator.Distribution.values()) {
+        for (int i = 0; i < BenchmarkConfig.NUM_REPETITIONS; i++) {
+            for (int size : BenchmarkConfig.ARRAY_SIZES) {
+                for (ArrayGenerator.Distribution d : ArrayGenerator.Distribution.values()) {
                     // ----------------- Sequential ------------------------
                     int[] originalArray = ArrayGenerator.generateIntArray(size, d, BenchmarkConfig.SEED);
 
@@ -31,7 +31,7 @@ void main() {
                     long mergeSequentialTime = System.nanoTime() - startMergeSequential;
 
                     csv.writeResult(
-                            i+1,
+                            i + 1,
                             BenchmarkConfig.MERGESORT,
                             BenchmarkConfig.SEQUENTIAL,
                             BenchmarkConfig.DATA_TYPE_INT,
@@ -51,7 +51,7 @@ void main() {
                     long quickSequentialTime = System.nanoTime() - startQuickSequential;
 
                     csv.writeResult(
-                            i+1,
+                            i + 1,
                             BenchmarkConfig.QUICKSORT,
                             BenchmarkConfig.SEQUENTIAL,
                             BenchmarkConfig.DATA_TYPE_INT,
@@ -76,7 +76,7 @@ void main() {
                                 long mergeForkJoinTime = System.nanoTime() - startMergeForkJoin;
 
                                 csv.writeResult(
-                                        i+1,
+                                        i + 1,
                                         BenchmarkConfig.MERGESORT,
                                         BenchmarkConfig.FORK_JOIN,
                                         BenchmarkConfig.DATA_TYPE_INT,
@@ -96,7 +96,7 @@ void main() {
                                 long quickForkJoinTime = System.nanoTime() - startQuickForkJoin;
 
                                 csv.writeResult(
-                                        i+1,
+                                        i + 1,
                                         BenchmarkConfig.QUICKSORT,
                                         BenchmarkConfig.FORK_JOIN,
                                         BenchmarkConfig.DATA_TYPE_INT,
@@ -112,7 +112,7 @@ void main() {
                             pool.shutdown();
                         }
                         // ---------- Master/Worker ----------------------
-                        try(MasterWorkerPool mwPool = new MasterWorkerPool(numThread)) {
+                        try (MasterWorkerPool mwPool = new MasterWorkerPool(numThread)) {
                             for (int cutoff : BenchmarkConfig.CUTOFFS) {
                                 // ------------ MergeSort -------------------
                                 int[] mergeArray3 = originalArray.clone();
@@ -122,7 +122,7 @@ void main() {
                                 long mergeMWTime = System.nanoTime() - startMergeMW;
 
                                 csv.writeResult(
-                                        i+1,
+                                        i + 1,
                                         BenchmarkConfig.MERGESORT,
                                         BenchmarkConfig.MASTER_WORKER,
                                         BenchmarkConfig.DATA_TYPE_INT,
@@ -142,7 +142,7 @@ void main() {
                                 long quickMWTime = System.nanoTime() - startQuickMW;
 
                                 csv.writeResult(
-                                        i+1,
+                                        i + 1,
                                         BenchmarkConfig.QUICKSORT,
                                         BenchmarkConfig.MASTER_WORKER,
                                         BenchmarkConfig.DATA_TYPE_INT,

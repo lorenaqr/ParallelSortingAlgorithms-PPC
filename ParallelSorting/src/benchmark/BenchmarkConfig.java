@@ -46,5 +46,5 @@ public class BenchmarkConfig {
             16384
     };
     public static final long SEED = 12345L;
-    public static final String CSV_FILE_NAME = "resultados3.csv";
+    public static final String CSV_FILE_NAME = "finalResults.csv";
 }
