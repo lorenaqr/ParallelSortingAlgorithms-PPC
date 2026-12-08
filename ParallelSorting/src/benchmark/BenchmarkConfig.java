@@ -1,5 +1,7 @@
 package benchmark;
 
+import java.util.Map;
+
 public class BenchmarkConfig {
     private BenchmarkConfig(){}
 
@@ -10,20 +12,12 @@ public class BenchmarkConfig {
             1048576     //2^20
     };
 
-    // Real Tests
     public static final int[] ARRAY_SIZES = {
             32768,       // 2^15
-//            65536,       // 2^16
-//            131072,      // 2^17
-//            262144,      // 2^18
-//            524288,      // 2^19
             1048576,     // 2^20
-//            2097152,     // 2^21
-//            4194304,     // 2^22
-//            8388608,     // 2^23
-//            16777216,    // 2^24
             33554432     // 2^25
     };
+
     public static final int NUM_REPETITIONS = 30;
     public static final String MERGESORT = "MergeSort";
     public static final String QUICKSORT = "QuickSort";
@@ -32,19 +26,42 @@ public class BenchmarkConfig {
     public static final String FORK_JOIN = "Fork/Join";
     public static final String MASTER_WORKER = "Master/Worker";
 
-    public static final String DATA_TYPE_INT = "int";
-
     // Global
     public static final int[] NUMBER_OF_THREADS = {1, 2, 4, 8};
-    public static final int[] CUTOFFS = {
-            256,
-            512,
-            1024,
-            2048,
-            4096,
-            8192,
-            16384
+    public static final int[] GRANULARITY15 = {
+            256,    //2^15 / 128 (2^7)
+            512,    //2^15 / 64 (2^6)
+            1024,   //2^15 / 32 (2^5)
+            2048,   //2^15 / 16 (2^4)
+            4096,   //2^15 / 8  (2^3)
+            8192,   //2^15 / 4  (2^2)
+            16384   //2^15 / 2  (2^1)
     };
+    public static final int[] GRANULARITY20 = {
+            8192,    //2^20 / 128 (2^7)
+            16384,    //2^20 / 64 (2^6)
+            32768,   //2^20 / 32 (2^5)
+            65536,   //2^20 / 16 (2^4)
+            131072,   //2^20 / 8  (2^3)
+            262144,   //2^20 / 4  (2^2)
+            524288   //2^20 / 2  (2^1)
+    };
+    public static final int[] GRANULARITY25 = {
+            65536,     //2^25 / 512 (2^9)
+            131072,    //2^25 / 256 (2^8)
+            262144,    //2^25 / 128 (2^7)
+            524288,    //2^25 / 64 (2^6)
+            1048576,   //2^25 / 32 (2^5)
+            2097152,   //2^25 / 16 (2^4)
+            4194304,   //2^15 / 8  (2^3)
+    };
+
+    public static final Map<Integer, int[]> MAP_ARRAY_SIZES_GRANULARITY = Map.of(
+            32768, GRANULARITY15,
+            1048576, GRANULARITY20,
+            33554432, GRANULARITY25
+    );
+
     public static final long SEED = 12345L;
-    public static final String CSV_FILE_NAME = "finalResults.csv";
+    public static final String CSV_FILE_NAME = "results.csv";
 }

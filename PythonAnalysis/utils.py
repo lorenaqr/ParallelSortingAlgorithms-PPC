@@ -1,7 +1,7 @@
 from pathlib import Path
 
 CSV_FOLDER = Path(__file__).parent.parent / "ParallelSorting"
-CSV_FILENAME = "resultados3ComInsertionSort.py"
+CSV_FILENAME = "results_3-12.csv"
 
 ALGORITHMS = ["MergeSort", "QuickSort"]
 VERSIONS = ["Sequential", "Fork/Join", "Master/Worker"]
@@ -14,5 +14,7 @@ COLORS = {
     "Master/Worker": "#9467bd"
 }
 
-OUT_DIR = Path(__file__).resolve().parent / "graphs3"
+ARRAY_SIZES ={"32768": "2^15", "1048576": "2^20", "33554432": "2^25"}
+
+OUT_DIR = Path(__file__).resolve().parent / "graphs3-12"
 OUT_DIR.mkdir(parents=True, exist_ok=True)

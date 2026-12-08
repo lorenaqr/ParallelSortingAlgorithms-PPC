@@ -7,7 +7,7 @@ import java.io.IOException;
 
 public class CSVWriter implements AutoCloseable {
     private static final String HEADER =
-            "num_rep,algorithm,version,data_type,array_size,input_pattern,granularity,threads,execution_time_ns,seed";
+            "num_rep,algorithm,version,array_size,input_pattern,granularity,threads,execution_time_ns";
 
     private final BufferedWriter writer;
 
@@ -27,25 +27,21 @@ public class CSVWriter implements AutoCloseable {
             int num_rep,
             String algorithm,
             String version,
-            String dataType,
             int arraySize,
             String inputPattern,
             int granularity,
             int threads,
-            long executionTime,
-            long seed
+            long executionTime
     ) throws IOException{
         String line = String.join(",",
                 String.valueOf(num_rep),
                 algorithm,
                 version,
-                dataType,
                 String.valueOf(arraySize),
                 inputPattern,
                 String.valueOf(granularity),
                 String.valueOf(threads),
-                String.valueOf(executionTime),
-                String.valueOf(seed)
+                String.valueOf(executionTime)
         );
 
         writer.write(line);
