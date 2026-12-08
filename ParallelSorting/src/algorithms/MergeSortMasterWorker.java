@@ -71,7 +71,9 @@ public class MergeSortMasterWorker {
             return;
         }
 
-        int i = left, j = mid, k = left;
+        int i = left;
+        int j = mid;
+        int k = left;
         // é necessario combinar os blocos
         // i: percorre o 1st bloco
         // j: percorre o 2nd bloco

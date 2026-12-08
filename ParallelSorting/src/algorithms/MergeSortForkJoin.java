@@ -10,11 +10,6 @@ public class MergeSortForkJoin extends RecursiveTask<int[]> {
     private final int[] aux;
     private final int cutoff;
 
-    /**
-     * Public entry point kept compatible with the benchmark/tests: sorts the
-     * whole array. One auxiliary buffer is allocated for the whole sort and
-     * shared by every task (no more Arrays.copyOfRange at every node).
-     */
     public MergeSortForkJoin(int[] arr, int cutoff) {
         this(arr, 0, arr.length - 1, new int[arr.length], cutoff);
     }
